@@ -103,6 +103,9 @@ contract ProfitHolder is Initializable, AccessControlUpgradeable, UUPSUpgradeabl
      *      4. Deposited in MasterChef farms
      *      5. Locked in ProfitMaker governance NFTs
      *      6. Bridged (tracked via bridge contract)
+     *
+     *      Uses low-level staticcall for pool queries because Solidity 0.8.9
+     *      cannot return structs from external function calls.
      */
     function balanceOf(address holder) public view returns (uint256 total) {
         // 1. Direct wallet balance
@@ -110,11 +113,8 @@ contract ProfitHolder is Initializable, AccessControlUpgradeable, UUPSUpgradeabl
 
         // 2. Staked in DividendMinter pool
         if (address(dividendMinter) != address(0)) {
-            try IPool(address(dividendMinter)).userInfo(holder) returns (
-                IPool.UserInfo memory info
-            ) {
-                total = total.add(info.amount);
-            } catch {}
+            uint256 stakedAmount = _getPoolStakedAmount(address(dividendMinter), holder);
+            total = total.add(stakedAmount);
         }
 
         // 3. Uniswap V2 LP position
@@ -123,7 +123,6 @@ contract ProfitHolder is Initializable, AccessControlUpgradeable, UUPSUpgradeabl
             if (lpBalance > 0) {
                 uint256 totalSupply = uniswapV2Pair.totalSupply();
                 if (totalSupply > 0) {
-                    // LP's share of PROFIT in the pair
                     uint256 pairProfitBalance = profitToken.balanceOf(
                         address(uniswapV2Pair)
                     );
@@ -137,11 +136,8 @@ contract ProfitHolder is Initializable, AccessControlUpgradeable, UUPSUpgradeabl
 
         // 4. MasterChef farm deposits
         if (masterChef != address(0)) {
-            try IPool(masterChef).userInfo(holder) returns (
-                IPool.UserInfo memory info
-            ) {
-                total = total.add(info.amount);
-            } catch {}
+            uint256 farmAmount = _getPoolStakedAmount(masterChef, holder);
+            total = total.add(farmAmount);
         }
 
         // 5. ProfitMaker governance NFT holdings
@@ -161,6 +157,22 @@ contract ProfitHolder is Initializable, AccessControlUpgradeable, UUPSUpgradeabl
             // Intentionally left for bridge-specific implementation
             // e.g., IBridge(bridge).bridgedBalance(holder, address(profitToken))
         }
+    }
+
+    /**
+     * @dev Reads staked amount from a pool contract using low-level staticcall.
+     *      The userInfo mapping returns (uint256 amount, uint256 rewardDebt).
+     *      We only need the first return value (amount).
+     */
+    function _getPoolStakedAmount(address pool, address holder) internal view returns (uint256) {
+        // userInfo(address) selector = 0x1959b415
+        bytes memory data = abi.encodeWithSelector(bytes4(keccak256("userInfo(address)")), holder);
+        (bool success, bytes memory returnData) = pool.staticcall(data);
+        if (success && returnData.length >= 32) {
+            // First 32 bytes = amount (the first field of UserInfo struct)
+            return abi.decode(returnData, (uint256));
+        }
+        return 0;
     }
 
     // ========== SDIV Limit Enforcement ==========
@@ -205,10 +217,14 @@ contract ProfitHolder is Initializable, AccessControlUpgradeable, UUPSUpgradeabl
         uint256 excess = excessSDIV(holder);
         require(excess > 0, "ProfitHolder: no excess SDIV to burn");
 
-        // Transfer excess SDIV from holder to this contract, then burn
+        // Transfer excess SDIV from holder to this contract
         sdivToken.safeTransferFrom(holder, address(this), excess);
-        // Burn by sending to dead address (standard ERC20 burn pattern for non-mintable tokens)
-        sdivToken.safeTransfer(address(0), excess);
+        // Burn: DividendToken extends ERC20BurnableUpgradeable which has public burn()
+        // We hold the tokens after transferFrom, so we can call burn directly
+        (bool success, ) = address(sdivToken).call(
+            abi.encodeWithSelector(bytes4(keccak256("burn(uint256)")), excess)
+        );
+        require(success, "ProfitHolder: SDIV burn failed");
 
         emit SDIVBurned(holder, excess);
     }
