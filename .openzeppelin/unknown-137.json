@@ -45,6 +45,11 @@
       "address": "0x005d71553aD3f8f919E5121aA45Bf24594DCE0d6",
       "txHash": "0x3626047f7142bfcab8d8fb9af0ba9d4269492b926e7960216761f8010f3220d4",
       "kind": "uups"
+    },
+    {
+      "address": "0xa3B6Ad2A14Cfc87D370328C038E2496215eC6E9F",
+      "txHash": "0xa10d255705c8d67ce83dd7b30ca9dbe19f9127b15bf09a0f09cccfb71187633f",
+      "kind": "uups"
     }
   ],
   "impls": {
@@ -2431,19 +2436,19 @@
           {
             "contract": "RevenueRouter",
             "label": "v3Routes",
-            "type": "t_array(t_struct(V3Route)15170_storage)dyn_storage",
+            "type": "t_array(t_struct(V3Route)15224_storage)dyn_storage",
             "src": "contracts/splitter/RevenueRouter.sol:78"
           },
           {
             "contract": "RevenueRouter",
             "label": "v2Routes",
-            "type": "t_array(t_struct(V2Route)15181_storage)dyn_storage",
+            "type": "t_array(t_struct(V2Route)15235_storage)dyn_storage",
             "src": "contracts/splitter/RevenueRouter.sol:79"
           },
           {
             "contract": "RevenueRouter",
             "label": "directRoutes",
-            "type": "t_array(t_struct(DirectRoute)15188_storage)dyn_storage",
+            "type": "t_array(t_struct(DirectRoute)15242_storage)dyn_storage",
             "src": "contracts/splitter/RevenueRouter.sol:80"
           }
         ],
@@ -2466,10 +2471,10 @@
           "t_contract(IUniswapV3Factory)12180": {
             "label": "contract IUniswapV3Factory"
           },
-          "t_array(t_struct(V3Route)15170_storage)dyn_storage": {
+          "t_array(t_struct(V3Route)15224_storage)dyn_storage": {
             "label": "struct RevenueRouter.V3Route[]"
           },
-          "t_struct(V3Route)15170_storage": {
+          "t_struct(V3Route)15224_storage": {
             "label": "struct RevenueRouter.V3Route",
             "members": [
               {
@@ -2497,10 +2502,10 @@
           "t_bool": {
             "label": "bool"
           },
-          "t_array(t_struct(V2Route)15181_storage)dyn_storage": {
+          "t_array(t_struct(V2Route)15235_storage)dyn_storage": {
             "label": "struct RevenueRouter.V2Route[]"
           },
-          "t_struct(V2Route)15181_storage": {
+          "t_struct(V2Route)15235_storage": {
             "label": "struct RevenueRouter.V2Route",
             "members": [
               {
@@ -2525,10 +2530,1073 @@
               }
             ]
           },
-          "t_array(t_struct(DirectRoute)15188_storage)dyn_storage": {
+          "t_array(t_struct(DirectRoute)15242_storage)dyn_storage": {
             "label": "struct RevenueRouter.DirectRoute[]"
           },
-          "t_struct(DirectRoute)15188_storage": {
+          "t_struct(DirectRoute)15242_storage": {
+            "label": "struct RevenueRouter.DirectRoute",
+            "members": [
+              {
+                "label": "token",
+                "type": "t_address"
+              },
+              {
+                "label": "to",
+                "type": "t_address"
+              },
+              {
+                "label": "active",
+                "type": "t_bool"
+              }
+            ]
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]"
+          }
+        }
+      }
+    },
+    "6f70d0050d2ca726aa7edfc87648722bd3885ed05ebfbb8bc7aae354529f3d04": {
+      "address": "0x2C40Fe0c7De47e050d168455c2f5292D2FA96C7f",
+      "txHash": "0xf365b878314d4d9d7fbb31bf26097e881ba143b34778771efadf26d86ce25ec2",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ContextUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:36"
+          },
+          {
+            "contract": "ERC165Upgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol:41"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "_roles",
+            "type": "t_mapping(t_bytes32,t_struct(RoleData)34_storage)",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:61"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)49_storage",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:235"
+          },
+          {
+            "contract": "ERC1967UpgradeUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:211"
+          },
+          {
+            "contract": "UUPSUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:107"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "feeTo",
+            "type": "t_address_payable",
+            "src": "contracts/swap/MetaRouter.sol:17"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "fee",
+            "type": "t_uint64",
+            "src": "contracts/swap/MetaRouter.sol:18"
+          }
+        ],
+        "types": {
+          "t_address_payable": {
+            "label": "address payable"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_mapping(t_bytes32,t_struct(RoleData)34_storage)": {
+            "label": "mapping(bytes32 => struct AccessControlUpgradeable.RoleData)"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_struct(RoleData)34_storage": {
+            "label": "struct AccessControlUpgradeable.RoleData",
+            "members": [
+              {
+                "label": "members",
+                "type": "t_mapping(t_address,t_bool)"
+              },
+              {
+                "label": "adminRole",
+                "type": "t_bytes32"
+              }
+            ]
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]"
+          }
+        }
+      }
+    },
+    "fc3a0b2bbc3d9a2937ec3d330d99e41c2ed6cc1ed0acc0048679e030e4b4fccd": {
+      "address": "0xD1078A14e251F2688B3113227B769cCABCDB0c38",
+      "txHash": "0x2c5a5d6f48f16f83f6151d02dea37de17e6876a715883499c2948367b0b26e9b",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ContextUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:36"
+          },
+          {
+            "contract": "ERC165Upgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol:41"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "_roles",
+            "type": "t_mapping(t_bytes32,t_struct(RoleData)34_storage)",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:61"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)49_storage",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:235"
+          },
+          {
+            "contract": "ERC1967UpgradeUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:211"
+          },
+          {
+            "contract": "UUPSUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:107"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "feeTo",
+            "type": "t_address_payable",
+            "src": "contracts/swap/MetaRouter.sol:18"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "fee",
+            "type": "t_uint64",
+            "src": "contracts/swap/MetaRouter.sol:19"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "noFeeNFTs",
+            "type": "t_array(t_address)dyn_storage",
+            "src": "contracts/swap/MetaRouter.sol:20"
+          }
+        ],
+        "types": {
+          "t_address_payable": {
+            "label": "address payable"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_mapping(t_bytes32,t_struct(RoleData)34_storage)": {
+            "label": "mapping(bytes32 => struct AccessControlUpgradeable.RoleData)"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_struct(RoleData)34_storage": {
+            "label": "struct AccessControlUpgradeable.RoleData",
+            "members": [
+              {
+                "label": "members",
+                "type": "t_mapping(t_address,t_bool)"
+              },
+              {
+                "label": "adminRole",
+                "type": "t_bytes32"
+              }
+            ]
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]"
+          }
+        }
+      }
+    },
+    "f63367c5e0530e4301842b5de7c57594d324562230ed712db649931c3a9d47ad": {
+      "address": "0x23E6e1D49e076358E5777C6dabCc123C2bEAd155",
+      "txHash": "0x2aa3d1e4b767d8345a23cdf0faef6a5e8a7e64ccb72563080977635166f31526",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ContextUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:36"
+          },
+          {
+            "contract": "ERC165Upgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol:41"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "_roles",
+            "type": "t_mapping(t_bytes32,t_struct(RoleData)34_storage)",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:61"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)49_storage",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:235"
+          },
+          {
+            "contract": "ERC1967UpgradeUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:211"
+          },
+          {
+            "contract": "UUPSUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:107"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "feeTo",
+            "type": "t_address_payable",
+            "src": "contracts/swap/MetaRouter.sol:18"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "fee",
+            "type": "t_uint64",
+            "src": "contracts/swap/MetaRouter.sol:19"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "noFeeNFTs",
+            "type": "t_array(t_address)dyn_storage",
+            "src": "contracts/swap/MetaRouter.sol:20"
+          }
+        ],
+        "types": {
+          "t_address_payable": {
+            "label": "address payable"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_mapping(t_bytes32,t_struct(RoleData)34_storage)": {
+            "label": "mapping(bytes32 => struct AccessControlUpgradeable.RoleData)"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_struct(RoleData)34_storage": {
+            "label": "struct AccessControlUpgradeable.RoleData",
+            "members": [
+              {
+                "label": "members",
+                "type": "t_mapping(t_address,t_bool)"
+              },
+              {
+                "label": "adminRole",
+                "type": "t_bytes32"
+              }
+            ]
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]"
+          }
+        }
+      }
+    },
+    "5b0f5d0a107af61c1dfa3512aa445a20b7ce717c743bd690d66e9df2f7678d7b": {
+      "address": "0x77f6472f47Bb9B6A77d2Fb392b58adA73bAA6bc2",
+      "txHash": "0x192965d1ea135df7975f304e3db7c97cb0c5ea6ffd2ed3c2a2c3d46de5d2ec41",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ContextUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:36"
+          },
+          {
+            "contract": "ERC165Upgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol:41"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "_roles",
+            "type": "t_mapping(t_bytes32,t_struct(RoleData)34_storage)",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:61"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)49_storage",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:235"
+          },
+          {
+            "contract": "ERC1967UpgradeUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:211"
+          },
+          {
+            "contract": "UUPSUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:107"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "feeTo",
+            "type": "t_address_payable",
+            "src": "contracts/swap/MetaRouter.sol:18"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "fee",
+            "type": "t_uint64",
+            "src": "contracts/swap/MetaRouter.sol:19"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "noFeeNFTs",
+            "type": "t_array(t_address)dyn_storage",
+            "src": "contracts/swap/MetaRouter.sol:20"
+          }
+        ],
+        "types": {
+          "t_address_payable": {
+            "label": "address payable"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_mapping(t_bytes32,t_struct(RoleData)34_storage)": {
+            "label": "mapping(bytes32 => struct AccessControlUpgradeable.RoleData)"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_struct(RoleData)34_storage": {
+            "label": "struct AccessControlUpgradeable.RoleData",
+            "members": [
+              {
+                "label": "members",
+                "type": "t_mapping(t_address,t_bool)"
+              },
+              {
+                "label": "adminRole",
+                "type": "t_bytes32"
+              }
+            ]
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]"
+          }
+        }
+      }
+    },
+    "c174b4dbafb223c4fb290181d75233b99b2d850a23fdd7199f98647462e5eef9": {
+      "address": "0x1Bd5eaf6BE8594d5D35B6f5f652d8e15Cd9B9Cf9",
+      "txHash": "0xf765659baadbb2f4c04dcdd94aabae3dcc71a0ebc9dc22948352ed6cdea40074",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ContextUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:36"
+          },
+          {
+            "contract": "ERC165Upgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol:41"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "_roles",
+            "type": "t_mapping(t_bytes32,t_struct(RoleData)34_storage)",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:61"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)49_storage",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:235"
+          },
+          {
+            "contract": "ERC1967UpgradeUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:211"
+          },
+          {
+            "contract": "UUPSUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:107"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "feeTo",
+            "type": "t_address_payable",
+            "src": "contracts/swap/MetaRouter.sol:18"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "fee",
+            "type": "t_uint64",
+            "src": "contracts/swap/MetaRouter.sol:19"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "noFeeNFTs",
+            "type": "t_array(t_address)dyn_storage",
+            "src": "contracts/swap/MetaRouter.sol:20"
+          }
+        ],
+        "types": {
+          "t_address_payable": {
+            "label": "address payable"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_mapping(t_bytes32,t_struct(RoleData)34_storage)": {
+            "label": "mapping(bytes32 => struct AccessControlUpgradeable.RoleData)"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_struct(RoleData)34_storage": {
+            "label": "struct AccessControlUpgradeable.RoleData",
+            "members": [
+              {
+                "label": "members",
+                "type": "t_mapping(t_address,t_bool)"
+              },
+              {
+                "label": "adminRole",
+                "type": "t_bytes32"
+              }
+            ]
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]"
+          }
+        }
+      }
+    },
+    "40b19369a77ae4ebb6418a88be6a192d869e7f58396c70e10ed1c0435d84ac42": {
+      "address": "0xe4b366D9a2596490B4cf2144472885D1402beCD4",
+      "txHash": "0x53854a6260f23795db51e4e8cd5209ca475ea5b012851ec601a487da9e57ac06",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ContextUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:36"
+          },
+          {
+            "contract": "ERC165Upgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol:41"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "_roles",
+            "type": "t_mapping(t_bytes32,t_struct(RoleData)34_storage)",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:61"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)49_storage",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:235"
+          },
+          {
+            "contract": "ERC1967UpgradeUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:211"
+          },
+          {
+            "contract": "UUPSUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:107"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "feeTo",
+            "type": "t_address_payable",
+            "src": "contracts/swap/MetaRouter.sol:18"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "fee",
+            "type": "t_uint64",
+            "src": "contracts/swap/MetaRouter.sol:19"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "noFeeNFTs",
+            "type": "t_array(t_address)dyn_storage",
+            "src": "contracts/swap/MetaRouter.sol:20"
+          }
+        ],
+        "types": {
+          "t_address_payable": {
+            "label": "address payable"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_mapping(t_bytes32,t_struct(RoleData)34_storage)": {
+            "label": "mapping(bytes32 => struct AccessControlUpgradeable.RoleData)"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_struct(RoleData)34_storage": {
+            "label": "struct AccessControlUpgradeable.RoleData",
+            "members": [
+              {
+                "label": "members",
+                "type": "t_mapping(t_address,t_bool)"
+              },
+              {
+                "label": "adminRole",
+                "type": "t_bytes32"
+              }
+            ]
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]"
+          }
+        }
+      }
+    },
+    "c8f3740a874bf45381d6326998d7f6d73e288b6f344ebfcb6ebcd41bb224e6b7": {
+      "address": "0xe01E62dAe952501e884624423132e50E7B77Ba3c",
+      "txHash": "0x6ff3f55de8673ecc6df3855eb75b55ff2a59a29cacd056b11d80e75c763062c0",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ContextUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:36"
+          },
+          {
+            "contract": "ERC165Upgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol:41"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "_roles",
+            "type": "t_mapping(t_bytes32,t_struct(RoleData)34_storage)",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:61"
+          },
+          {
+            "contract": "AccessControlUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)49_storage",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:235"
+          },
+          {
+            "contract": "ERC1967UpgradeUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:211"
+          },
+          {
+            "contract": "UUPSUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:107"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "feeTo",
+            "type": "t_address_payable",
+            "src": "contracts/swap/MetaRouter.sol:18"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "fee",
+            "type": "t_uint64",
+            "src": "contracts/swap/MetaRouter.sol:19"
+          },
+          {
+            "contract": "MetaRouter",
+            "label": "noFeeNFTs",
+            "type": "t_array(t_address)dyn_storage",
+            "src": "contracts/swap/MetaRouter.sol:20"
+          }
+        ],
+        "types": {
+          "t_address_payable": {
+            "label": "address payable"
+          },
+          "t_uint64": {
+            "label": "uint64"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]"
+          },
+          "t_address": {
+            "label": "address"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]"
+          },
+          "t_uint256": {
+            "label": "uint256"
+          },
+          "t_mapping(t_bytes32,t_struct(RoleData)34_storage)": {
+            "label": "mapping(bytes32 => struct AccessControlUpgradeable.RoleData)"
+          },
+          "t_bytes32": {
+            "label": "bytes32"
+          },
+          "t_struct(RoleData)34_storage": {
+            "label": "struct AccessControlUpgradeable.RoleData",
+            "members": [
+              {
+                "label": "members",
+                "type": "t_mapping(t_address,t_bool)"
+              },
+              {
+                "label": "adminRole",
+                "type": "t_bytes32"
+              }
+            ]
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)"
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]"
+          }
+        }
+      }
+    },
+    "57712885604215553e34efcee5a9130a915b2708ff5351f94004e40a5d693e24": {
+      "address": "0xC433098Aa17dCf35D25C706FA4503354AF58121b",
+      "txHash": "0x27d56becffec5ec4268be67285b8c136979e8606d78a38cd1d27b207a6c6f2dc",
+      "layout": {
+        "storage": [
+          {
+            "contract": "Initializable",
+            "label": "_initialized",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:39"
+          },
+          {
+            "contract": "Initializable",
+            "label": "_initializing",
+            "type": "t_bool",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:44"
+          },
+          {
+            "contract": "ContextUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:36"
+          },
+          {
+            "contract": "OwnableUpgradeable",
+            "label": "_owner",
+            "type": "t_address",
+            "src": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol:22"
+          },
+          {
+            "contract": "OwnableUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)49_storage",
+            "src": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol:87"
+          },
+          {
+            "contract": "ERC1967UpgradeUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:211"
+          },
+          {
+            "contract": "UUPSUpgradeable",
+            "label": "__gap",
+            "type": "t_array(t_uint256)50_storage",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:107"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "PROFIT",
+            "type": "t_address",
+            "src": "contracts/splitter/RevenueRouter.sol:16"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "BASE",
+            "type": "t_address",
+            "src": "contracts/splitter/RevenueRouter.sol:17"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "BASE_FEE",
+            "type": "t_uint24",
+            "src": "contracts/splitter/RevenueRouter.sol:18"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "splitter",
+            "type": "t_contract(ISplitter)12111",
+            "src": "contracts/splitter/RevenueRouter.sol:19"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "profitPayer",
+            "type": "t_contract(IPayer)12066",
+            "src": "contracts/splitter/RevenueRouter.sol:20"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "v3Router",
+            "type": "t_contract(IUniswapV3Router)12167",
+            "src": "contracts/splitter/RevenueRouter.sol:21"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "v3Factory",
+            "type": "t_contract(IUniswapV3Factory)12180",
+            "src": "contracts/splitter/RevenueRouter.sol:22"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "v3Routes",
+            "type": "t_array(t_struct(V3Route)15224_storage)dyn_storage",
+            "src": "contracts/splitter/RevenueRouter.sol:78"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "v2Routes",
+            "type": "t_array(t_struct(V2Route)15235_storage)dyn_storage",
+            "src": "contracts/splitter/RevenueRouter.sol:79"
+          },
+          {
+            "contract": "RevenueRouter",
+            "label": "directRoutes",
+            "type": "t_array(t_struct(DirectRoute)15242_storage)dyn_storage",
+            "src": "contracts/splitter/RevenueRouter.sol:80"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address"
+          },
+          "t_uint24": {
+            "label": "uint24"
+          },
+          "t_contract(ISplitter)12111": {
+            "label": "contract ISplitter"
+          },
+          "t_contract(IPayer)12066": {
+            "label": "contract IPayer"
+          },
+          "t_contract(IUniswapV3Router)12167": {
+            "label": "contract IUniswapV3Router"
+          },
+          "t_contract(IUniswapV3Factory)12180": {
+            "label": "contract IUniswapV3Factory"
+          },
+          "t_array(t_struct(V3Route)15224_storage)dyn_storage": {
+            "label": "struct RevenueRouter.V3Route[]"
+          },
+          "t_struct(V3Route)15224_storage": {
+            "label": "struct RevenueRouter.V3Route",
+            "members": [
+              {
+                "label": "inputToken",
+                "type": "t_address"
+              },
+              {
+                "label": "outputToken",
+                "type": "t_address"
+              },
+              {
+                "label": "poolFee",
+                "type": "t_uint24"
+              },
+              {
+                "label": "outputBasePoolFee",
+                "type": "t_uint24"
+              },
+              {
+                "label": "active",
+                "type": "t_bool"
+              }
+            ]
+          },
+          "t_bool": {
+            "label": "bool"
+          },
+          "t_array(t_struct(V2Route)15235_storage)dyn_storage": {
+            "label": "struct RevenueRouter.V2Route[]"
+          },
+          "t_struct(V2Route)15235_storage": {
+            "label": "struct RevenueRouter.V2Route",
+            "members": [
+              {
+                "label": "inputToken",
+                "type": "t_address"
+              },
+              {
+                "label": "outputToken",
+                "type": "t_address"
+              },
+              {
+                "label": "v2Router",
+                "type": "t_address"
+              },
+              {
+                "label": "swapToBase",
+                "type": "t_bool"
+              },
+              {
+                "label": "active",
+                "type": "t_bool"
+              }
+            ]
+          },
+          "t_array(t_struct(DirectRoute)15242_storage)dyn_storage": {
+            "label": "struct RevenueRouter.DirectRoute[]"
+          },
+          "t_struct(DirectRoute)15242_storage": {
             "label": "struct RevenueRouter.DirectRoute",
             "members": [
               {

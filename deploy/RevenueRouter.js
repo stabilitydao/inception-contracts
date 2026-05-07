@@ -3,7 +3,7 @@ const { ethers, upgrades } = require('hardhat')
 module.exports = async ({ getNamedAccounts, deployments, getChainId }) => {
   // type proxy address for upgrade contract
   // deployer must have upgrade access
-  const upgradeProxy = null // poly: '0x..'
+  const upgradeProxy = null //'0x005d71553aD3f8f919E5121aA45Bf24594DCE0d6'
 
   const { save, get, deploy } = deployments
   const { deployer } = await getNamedAccounts()
@@ -134,6 +134,30 @@ module.exports = async ({ getNamedAccounts, deployments, getChainId }) => {
     let receipt = await RevenueRouter.deployTransaction.wait()
     console.log(
       `RevenueRouter proxy deployed at: ${RevenueRouter.address} (block: ${
+        receipt.blockNumber
+      }) with ${receipt.gasUsed.toNumber()} gas`
+    )
+
+    // hardhat verify --network r.. 0x
+  } else {
+    // try to upgrade
+    const RevenueRouterFactory = await ethers.getContractFactory(
+      'RevenueRouter'
+    )
+    const revenueRouter = await upgrades.upgradeProxy(
+      upgradeProxy,
+      RevenueRouterFactory
+    )
+    const artifact = await hre.artifacts.readArtifact('RevenueRouter')
+
+    await save('RevenueRouter', {
+      address: revenueRouter.address,
+      abi: artifact.abi,
+    })
+
+    let receipt = await revenueRouter.deployTransaction.wait()
+    console.log(
+      `RevenueRouter upgraded through proxy: ${revenueRouter.address} (block: ${
         receipt.blockNumber
       }) with ${receipt.gasUsed.toNumber()} gas`
     )
