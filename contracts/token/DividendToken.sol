@@ -44,6 +44,12 @@ contract DividendToken is Initializable, IERC20Mintable, ERC20BurnableUpgradeabl
         _mint(to, amount);
     }
 
+    address public profitHolder;
+
+    function setProfitHolder(address _profitHolder) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        profitHolder = _profitHolder;
+    }
+
     function burnByBurner(address to, uint256 amount) public onlyRole(BURNER_ROLE) {
         _burn(to, amount);
         totalBurnedByBurner += amount;
