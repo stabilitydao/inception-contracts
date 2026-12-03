@@ -232,7 +232,7 @@ contract RevenueRouter is OwnableUpgradeable, UUPSUpgradeable {
     }
 
     function sendTokens() public {
-        for (uint256 i = 0; i < directRoutes.length; i++) {
+        for (uint256 i = 0; i < directRoutes.length; ++i) {
             DirectRoute storage directroute = directRoutes[i];
 
             if (directroute.active == false) {
@@ -251,7 +251,7 @@ contract RevenueRouter is OwnableUpgradeable, UUPSUpgradeable {
         uint256 amount;
         uint256 i;
 
-        for (i = 0; i < v2Routes.length; i++) {
+        for (i = 0; i < v2Routes.length; ++i) {
             V2Route storage v2route = v2Routes[i];
 
             if (v2route.active == false) {
@@ -299,7 +299,7 @@ contract RevenueRouter is OwnableUpgradeable, UUPSUpgradeable {
             }
         }
 
-        for (i = 0; i < v3Routes.length; i++) {
+        for (i = 0; i < v3Routes.length; ++i) {
             V3Route storage v3route = v3Routes[i];
 
             if (v3route.active == false) {
@@ -436,7 +436,7 @@ contract RevenueRouter is OwnableUpgradeable, UUPSUpgradeable {
         uint256 amountIn;
         uint256 output;
 
-        for (i = 0; i < v2Routes.length; i++) {
+        for (i = 0; i < v2Routes.length; ++i) {
             V2Route storage v2route = v2Routes[i];
 
             if (v2route.active == false) {
@@ -477,7 +477,7 @@ contract RevenueRouter is OwnableUpgradeable, UUPSUpgradeable {
             }
         }
 
-        for (i = 0; i < v3Routes.length; i++) {
+        for (i = 0; i < v3Routes.length; ++i) {
             V3Route storage v3route = v3Routes[i];
 
             if (v3route.active == false) {

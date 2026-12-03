@@ -37,13 +37,13 @@ abstract contract GovVotes is Initializable, GovernorUpgradeable {
         uint256 length = govFT.length;
 
         // todo gas optimization
-        for (uint256 i; i < length; i++) {
+        for (uint256 i; i < length; ++i) {
             votes += govFT[i].token.getPastVotes(account, blockNumber).mul(govFT[i].multiplier);
         }
 
         length = govNFT.length;
 
-        for (uint256 i; i < length; i++) {
+        for (uint256 i; i < length; ++i) {
             votes += govNFT[i].token.getPastVotes(account, blockNumber).mul(govNFT[i].multiplier);
         }
 
