@@ -27,7 +27,7 @@ contract UniswapV2RouterMock is IUniswapV2Router {
         }
     }
 
-    function getAmountsOut(uint amountIn, address[] calldata path) external view returns (uint[] memory amounts) {
+    function getAmountsOut(uint amountIn, address[] calldata path) external view returns (uint[] calldata amounts) {
         amounts = new uint[](2);
         amounts[0] = amountIn;
         amounts[1] = amountIn * 3;

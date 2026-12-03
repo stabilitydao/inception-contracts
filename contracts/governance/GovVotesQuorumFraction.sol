@@ -41,12 +41,12 @@ abstract contract GovVotesQuorumFraction is Initializable, GovVotes {
     function quorum(uint256 blockNumber) public view virtual override returns (uint256) {
         uint256 totalSupply;
         uint256 length = govFT.length;
-        for (uint256 i; i < length; i++) {
+        for (uint256 i; i < length; ++i) {
             totalSupply += govFT[i].token.getPastTotalSupply(blockNumber).mul(govFT[i].multiplier).div(VOTES_BASE_MULTIPLIER);
         }
 
         length = govNFT.length;
-        for (uint256 i; i < length; i++) {
+        for (uint256 i; i < length; ++i) {
             if (!govNFT[i].noQuorum) {
                 totalSupply += govNFT[i].token.getPastTotalSupply(blockNumber).mul(govNFT[i].multiplier).div(VOTES_BASE_MULTIPLIER);
             }

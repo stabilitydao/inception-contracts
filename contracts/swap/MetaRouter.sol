@@ -103,7 +103,7 @@ contract MetaRouter is Initializable, AccessControlUpgradeable, UUPSUpgradeable 
 
     function isFeeOn() private returns (bool) {
         uint256 length = noFeeNFTs.length;
-        for(uint i; i < length; i++) {
+        for(uint i; i < length; ++i) {
             if (ERC721Upgradeable(noFeeNFTs[i]).balanceOf(msg.sender) > 0) {
                 return false;
             }

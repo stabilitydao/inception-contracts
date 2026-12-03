@@ -79,7 +79,7 @@ contract ProfitMakerTestnet is Initializable, ERC721Upgradeable, ERC721VotesUpgr
         uint balance = balanceOf(owner);
         require(balance > 0, "Owner dont have tokens");
         uint[] memory result = new uint[](balance);
-        for (uint i; i < balance; i++) {
+        for (uint i; i < balance; ++i) {
             result[i] = tokenOfOwnerByIndex(owner, i);
         }
         return result;
@@ -129,7 +129,7 @@ contract ProfitMakerTestnet is Initializable, ERC721Upgradeable, ERC721VotesUpgr
 
         uint256 totalUsers = _tokenIdCounter.current();
         uint256 toRelease = releasable / totalUsers;
-        for (uint256 i; i <= totalUsers; i++) {
+        for (uint256 i; i <= totalUsers; ++i) {
             if (unlocks[token].balances.length > i) {
                 unlocks[token].balances[i] += toRelease;
             } else {
